@@ -1,0 +1,921 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Michael· Webentwickler aus Bielefeld</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f5f2ec;
+      --ink: #1a1714;
+      --muted: #6b6560;
+      --accent: #c8462e;
+      --accent-light: #f2e8e5;
+      --border: #ddd9d3;
+      --card: #fffefb;
+      --serif: 'Instrument Serif', Georgia, serif;
+      --sans: 'DM Sans', sans-serif;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--sans);
+      background: var(--bg);
+      color: var(--ink);
+      font-size: 16px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.1rem 2.5rem;
+      background: rgba(245, 242, 236, 0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-logo {
+      font-family: var(--serif);
+      font-size: 1.25rem;
+      color: var(--ink);
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 0.875rem;
+      font-weight: 400;
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--ink); }
+
+    .nav-cta {
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--card) !important;
+      background: var(--ink);
+      padding: 0.55rem 1.25rem;
+      border-radius: 2px;
+      transition: background 0.2s !important;
+    }
+
+    .nav-cta:hover { background: var(--accent) !important; color: var(--card) !important; }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      padding: 7rem 2.5rem 4rem;
+      max-width: 1100px;
+      margin: 0 auto;
+      gap: 4rem;
+    }
+
+    .hero-text { animation: fadeUp 0.7s ease both; }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.8rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 1.25rem;
+    }
+
+    .hero-eyebrow::before {
+      content: '';
+      display: inline-block;
+      width: 20px;
+      height: 1px;
+      background: var(--accent);
+    }
+
+    .hero h1 {
+      font-family: var(--serif);
+      font-size: clamp(2.5rem, 5vw, 3.75rem);
+      line-height: 1.12;
+      font-weight: 400;
+      margin-bottom: 1.5rem;
+      color: var(--ink);
+    }
+
+    .hero h1 em {
+      font-style: italic;
+      color: var(--accent);
+    }
+
+    .hero-sub {
+      font-size: 1.05rem;
+      color: var(--muted);
+      max-width: 440px;
+      margin-bottom: 2.25rem;
+      font-weight: 300;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .btn-primary {
+      display: inline-block;
+      background: var(--ink);
+      color: var(--card);
+      font-family: var(--sans);
+      font-size: 0.9rem;
+      font-weight: 500;
+      padding: 0.85rem 1.75rem;
+      border-radius: 2px;
+      text-decoration: none;
+      transition: background 0.2s;
+      border: none;
+      cursor: pointer;
+    }
+
+    .btn-primary:hover { background: var(--accent); }
+
+    .btn-ghost {
+      display: inline-block;
+      font-size: 0.9rem;
+      font-weight: 400;
+      color: var(--muted);
+      text-decoration: none;
+      padding: 0.85rem 0;
+      border-bottom: 1px solid var(--border);
+      transition: color 0.2s, border-color 0.2s;
+    }
+
+    .btn-ghost:hover { color: var(--ink); border-color: var(--ink); }
+
+    .hero-stats {
+      display: flex;
+      gap: 2.5rem;
+      padding-top: 2.5rem;
+      border-top: 1px solid var(--border);
+      margin-top: 2.5rem;
+    }
+
+    .hero-stat-num {
+      font-family: var(--serif);
+      font-size: 2rem;
+      color: var(--ink);
+      display: block;
+    }
+
+    .hero-stat-label {
+      font-size: 0.8rem;
+      color: var(--muted);
+      display: block;
+    }
+
+    .hero-visual {
+      animation: fadeUp 0.7s 0.2s ease both;
+      position: relative;
+    }
+
+    .hero-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 2rem;
+      position: relative;
+    }
+
+    .hero-card-tag {
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 1rem;
+      display: block;
+    }
+
+    .code-block {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      padding: 1.25rem;
+      font-family: 'Courier New', monospace;
+      font-size: 0.8rem;
+      line-height: 1.8;
+      color: var(--muted);
+      margin-bottom: 1.25rem;
+    }
+
+    .code-block .kw { color: var(--accent); }
+    .code-block .str { color: #3a7d5e; }
+    .code-block .fn { color: #5a5a9e; }
+    .code-block .cm { color: #aaa; }
+
+    .available-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.8rem;
+      color: #3a7d5e;
+      font-weight: 500;
+    }
+
+    .available-dot {
+      width: 7px;
+      height: 7px;
+      background: #3a7d5e;
+      border-radius: 50%;
+      animation: pulse-dot 2s infinite;
+    }
+
+    @keyframes pulse-dot {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.4; }
+    }
+
+    /* ── SECTIONS ── */
+    .section {
+      padding: 5rem 2.5rem;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .section-label {
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .section-label::before {
+      content: '';
+      display: inline-block;
+      width: 20px;
+      height: 1px;
+      background: var(--accent);
+    }
+
+    .section-title {
+      font-family: var(--serif);
+      font-size: clamp(1.9rem, 3.5vw, 2.75rem);
+      font-weight: 400;
+      line-height: 1.15;
+      margin-bottom: 1rem;
+    }
+
+    .section-sub {
+      font-size: 1rem;
+      color: var(--muted);
+      max-width: 520px;
+      font-weight: 300;
+      margin-bottom: 3rem;
+    }
+
+    /* ── SERVICES ── */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1px;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      overflow: hidden;
+    }
+
+    .service-item {
+      background: var(--card);
+      padding: 2rem;
+      transition: background 0.2s;
+    }
+
+    .service-item:hover { background: var(--accent-light); }
+
+    .service-num {
+      font-family: var(--serif);
+      font-size: 2.5rem;
+      color: var(--border);
+      display: block;
+      margin-bottom: 0.75rem;
+      line-height: 1;
+    }
+
+    .service-name {
+      font-size: 1rem;
+      font-weight: 500;
+      margin-bottom: 0.5rem;
+    }
+
+    .service-desc {
+      font-size: 0.875rem;
+      color: var(--muted);
+      line-height: 1.6;
+      margin-bottom: 1rem;
+    }
+
+    .service-price {
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: var(--accent);
+      letter-spacing: 0.04em;
+    }
+
+    /* ── PROCESS ── */
+    #ablauf { background: var(--ink); }
+
+    #ablauf .section { max-width: 1100px; }
+
+    #ablauf .section-label { color: #c8462e; }
+    #ablauf .section-label::before { background: #c8462e; }
+    #ablauf .section-title { color: #f5f2ec; }
+    #ablauf .section-sub { color: #888; }
+
+    .process-steps {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0;
+      border: 1px solid #2a2724;
+      border-radius: 4px;
+      overflow: hidden;
+    }
+
+    .process-step {
+      padding: 2rem;
+      border-right: 1px solid #2a2724;
+      position: relative;
+    }
+
+    .process-step:last-child { border-right: none; }
+
+    .process-step-num {
+      font-family: var(--serif);
+      font-size: 3rem;
+      color: #2a2724;
+      display: block;
+      line-height: 1;
+      margin-bottom: 1rem;
+    }
+
+    .process-step-title {
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: #f5f2ec;
+      margin-bottom: 0.5rem;
+    }
+
+    .process-step-desc {
+      font-size: 0.85rem;
+      color: #888;
+      line-height: 1.6;
+    }
+
+    /* ── ABOUT ── */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.4fr;
+      gap: 5rem;
+      align-items: start;
+    }
+
+    .about-sticky { position: sticky; top: 7rem; }
+
+    .about-portrait {
+      width: 100%;
+      aspect-ratio: 3/4;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: flex-start;
+      padding: 1.5rem;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .portrait-placeholder {
+      width: 100%;
+      height: 100%;
+      position: absolute;
+      top: 0; left: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 6rem;
+      background: linear-gradient(160deg, var(--accent-light) 0%, var(--bg) 100%);
+    }
+
+    .portrait-tag {
+      position: relative;
+      z-index: 1;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      padding: 0.6rem 0.9rem;
+      font-size: 0.78rem;
+    }
+
+    .portrait-tag strong { display: block; font-weight: 500; font-size: 0.9rem; margin-bottom: 2px; }
+    .portrait-tag span { color: var(--muted); }
+
+    .about-content p {
+      font-size: 1rem;
+      color: var(--muted);
+      font-weight: 300;
+      margin-bottom: 1.25rem;
+    }
+
+    .about-content p.lead {
+      font-family: var(--serif);
+      font-size: 1.35rem;
+      color: var(--ink);
+      font-style: italic;
+      margin-bottom: 1.5rem;
+    }
+
+    .skills-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 1.5rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .skill-pill {
+      font-size: 0.8rem;
+      padding: 0.3rem 0.75rem;
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      color: var(--muted);
+      background: var(--card);
+    }
+
+    /* ── FAQ ── */
+    .faq-list { border-top: 1px solid var(--border); }
+
+    .faq-item {
+      border-bottom: 1px solid var(--border);
+      padding: 1.5rem 0;
+    }
+
+    .faq-q {
+      font-size: 1rem;
+      font-weight: 500;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .faq-q::after {
+      content: '+';
+      font-size: 1.25rem;
+      font-weight: 300;
+      color: var(--muted);
+      flex-shrink: 0;
+      transition: transform 0.2s;
+    }
+
+    .faq-item.open .faq-q::after { transform: rotate(45deg); }
+
+    .faq-a {
+      font-size: 0.9rem;
+      color: var(--muted);
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease, padding 0.3s;
+    }
+
+    .faq-item.open .faq-a {
+      max-height: 200px;
+      padding-top: 0.75rem;
+    }
+
+    /* ── CONTACT ── */
+    #kontakt-section { background: var(--accent); }
+
+    #kontakt-section .section { max-width: 1100px; }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: start;
+    }
+
+    .contact-left .section-title { color: var(--card); }
+    .contact-left .section-label { color: rgba(255,255,255,0.6); }
+    .contact-left .section-label::before { background: rgba(255,255,255,0.6); }
+    .contact-left p { color: rgba(255,255,255,0.75); font-weight: 300; margin-bottom: 1rem; }
+
+    .contact-detail {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      color: rgba(255,255,255,0.85);
+      font-size: 0.9rem;
+      margin-top: 0.5rem;
+      text-decoration: none;
+    }
+
+    .contact-detail:hover { color: white; }
+
+    .contact-form-wrap {
+      background: var(--card);
+      border-radius: 4px;
+      padding: 2.5rem;
+    }
+
+    .form-group { margin-bottom: 1.25rem; }
+
+    .form-label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 0.4rem;
+    }
+
+    .form-input, .form-textarea {
+      width: 100%;
+      padding: 0.85rem 1rem;
+      font-family: var(--sans);
+      font-size: 0.9rem;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      color: var(--ink);
+      transition: border-color 0.2s;
+    }
+
+    .form-input:focus, .form-textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    .form-textarea { min-height: 130px; resize: vertical; }
+
+    .form-submit {
+      width: 100%;
+      padding: 1rem;
+      font-family: var(--sans);
+      font-size: 0.95rem;
+      font-weight: 500;
+      background: var(--ink);
+      color: var(--card);
+      border: none;
+      border-radius: 2px;
+      cursor: pointer;
+      transition: background 0.2s;
+      margin-top: 0.5rem;
+    }
+
+    .form-submit:hover { background: var(--accent); }
+
+    /* ── FOOTER ── */
+    footer {
+      padding: 2rem 2.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1px solid var(--border);
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    footer a { color: var(--muted); text-decoration: none; }
+    footer a:hover { color: var(--ink); }
+
+    /* ── DIVIDER ── */
+    .full-divider { border: none; border-top: 1px solid var(--border); }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      nav { padding: 1rem 1.25rem; }
+      .nav-links { display: none; }
+      .hero { grid-template-columns: 1fr; padding: 5rem 1.25rem 3rem; gap: 2.5rem; }
+      .hero-visual { order: -1; }
+      .section { padding: 3.5rem 1.25rem; }
+      .services-grid { grid-template-columns: 1fr 1fr; }
+      .process-steps { grid-template-columns: 1fr 1fr; }
+      .process-step { border-right: none; border-bottom: 1px solid #2a2724; }
+      .process-step:nth-child(odd) { border-right: 1px solid #2a2724; }
+      .about-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+      .about-sticky { position: static; }
+      .contact-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+      footer { flex-direction: column; gap: 0.5rem; text-align: center; }
+    }
+
+    @media (max-width: 480px) {
+      .services-grid { grid-template-columns: 1fr; }
+      .process-steps { grid-template-columns: 1fr; }
+      .process-step { border-right: none; }
+      .process-step:nth-child(odd) { border-right: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a class="nav-logo" href="#">Webentwickler, Scripting Und co.</a>
+    <ul class="nav-links">
+      <li><a href="#leistungen">Leistungen</a></li>
+      <li><a href="#ablauf">Ablauf</a></li>
+      <li><a href="#ueber">Über mich</a></li>
+      <li><a href="#faq">FAQ</a></li>
+      <li><a href="#kontakt" class="nav-cta">Projekt anfragen</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section>
+    <div class="hero">
+      <div class="hero-text">
+        <span class="hero-eyebrow">Freelance Webentwickler · Bielefeld</span>
+        <h1>Websites, die <em>wirklich</em> für dich arbeiten.</h1>
+        <p class="hero-sub">Kein Agentur-Overhead, keine Templates von der Stange. Ich entwickle Websites und digitale Tools ehrlich, durchdacht — und fertig bis zum vereinbarten Termin.</p>
+        <div class="hero-actions">
+          <a href="#kontakt" class="btn-primary">Projekt anfragen</a>
+          <a href="#leistungen" class="btn-ghost">Leistungen ansehen →</a>
+        </div>
+        <div class="hero-stats">
+          <div>
+            <span class="hero-stat-num">40+</span>
+            <span class="hero-stat-label">Projekte</span>
+          </div>
+          <div>
+            <span class="hero-stat-num">3–5</span>
+            <span class="hero-stat-label">Tage Lieferzeit</span>
+          </div>
+          <div>
+            <span class="hero-stat-num">100%</span>
+            <span class="hero-stat-label">Zufriedenheit</span>
+          </div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="hero-card">
+          <span class="hero-card-tag">// Aktuelles Projekt</span>
+          <div class="code-block">
+<span class="cm">// landingpage.js</span>
+<span class="kw">const</span> projekt = {
+  <span class="str">name</span>: <span class="str">"MeinShop Relaunch"</span>,
+  <span class="str">stack</span>: [<span class="str">"HTML"</span>, <span class="str">"CSS"</span>, <span class="str">"JS"</span>],
+  <span class="str">deadline</span>: <span class="str">"Freitag"</span>,
+  <span class="str">status</span>: <span class="fn">✓ live</span>
+};</div>
+          <div class="available-badge">
+            <span class="available-dot"></span>
+            Verfügbar für neue Projekte
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="full-divider" />
+
+  <!-- LEISTUNGEN -->
+  <section class="section reveal" id="leistungen">
+    <div class="section-label">Was ich mache</div>
+    <h2 class="section-title">Leistungen</h2>
+    <p class="section-sub">Von der einfachen Visitenkarte bis zur komplexen Webanwendung — ich liefere, was wirklich gebraucht wird.</p>
+    <div class="services-grid">
+      <div class="service-item">
+        <span class="service-num">01</span>
+        <div class="service-name">Websites & Landingpages</div>
+        <p class="service-desc">Moderne, responsive Seiten — kein Baukasten, sondern echter Code. Schnell, sauber und auf deinen Auftritt zugeschnitten.</p>
+        <span class="service-price">Ab 50 €</span>
+      </div>
+      <div class="service-item">
+        <span class="service-num">02</span>
+        <div class="service-name">Automatisierungen & Skripte</div>
+        <p class="service-desc">Wiederkehrende Aufgaben automatisieren, Daten verarbeiten, APIs verbinden — in Python oder JavaScript, was am besten passt.</p>
+        <span class="service-price">Auf Anfrage</span>
+      </div>
+      <div class="service-item">
+        <span class="service-num">03</span>
+        <div class="service-name">Frontend-Entwicklung</div>
+        <p class="service-desc">Du hast ein Design oder einen Prototyp? Ich setz's um — in wartbarem HTML, CSS und JavaScript, das auch in zwei Jahren noch steht.</p>
+        <span class="service-price">Festpreis möglich</span>
+      </div>
+      <div class="service-item">
+        <span class="service-num">04</span>
+        <div class="service-name">Individuelle Tools</div>
+        <p class="service-desc">Dashboards, Browser-Skripte, interne Helfer. Wenn du eine konkrete Idee hast und nicht weißt wie — ruf mich an.</p>
+        <span class="service-price">Projektbasis</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABLAUF -->
+  <div id="ablauf" style="background: var(--ink);">
+    <div class="section reveal">
+      <div class="section-label">Wie's läuft</div>
+      <h2 class="section-title">Der Ablauf</h2>
+      <p class="section-sub" style="color: #777;">Keine wochenlange Funkstille, kein Ping-Pong. So arbeiten wir zusammen.</p>
+      <div class="process-steps">
+        <div class="process-step">
+          <span class="process-step-num">01</span>
+          <div class="process-step-title">Kurzes Gespräch</div>
+          <p class="process-step-desc">15–30 Minuten. Kein Pitch, keine Präsentation — einfach schauen, ob und wie ich helfen kann.</p>
+        </div>
+        <div class="process-step">
+          <span class="process-step-num">02</span>
+          <div class="process-step-title">Angebot & Zeitplan</div>
+          <p class="process-step-desc">Du bekommst ein klares Angebot: Festpreis oder Stundensatz, je nach Projekt. Keine versteckten Kosten.</p>
+        </div>
+        <div class="process-step">
+          <span class="process-step-num">03</span>
+          <div class="process-step-title">Entwicklung</div>
+          <p class="process-step-desc">Ich entwickle, du gibst Feedback. Du siehst regelmäßig Zwischenstände — kein Blindflug.</p>
+        </div>
+        <div class="process-step">
+          <span class="process-step-num">04</span>
+          <div class="process-step-title">Übergabe & Support</div>
+          <p class="process-step-desc">Du bekommst alles: Code, Zugangsdaten, Erklärung. Und falls danach noch was ist — ich bin erreichbar.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ÜBER MICH -->
+  <section class="section reveal" id="ueber">
+    <div class="section-label">Wer steckt dahinter</div>
+    <h2 class="section-title">Über mich</h2>
+    <div class="about-grid">
+      <div class="about-sticky">
+        <div class="about-portrait">
+          <div class="portrait-placeholder">👨‍💻</div>
+          <div class="portrait-tag">
+            <strong>Michael</strong>
+            <span>Webentwickler, Bielefeld</span>
+          </div>
+        </div>
+      </div>
+      <div class="about-content">
+        <p class="lead">"Ich mag es, wenn digitale Dinge einfach funktionieren."</p>
+        <p>Ich bin Michael, Webentwickler aus Bielefeld. Angefangen als Hobby — heute als Freelancer für kleine Unternehmen, Selbstständige und Privatpersonen, die etwas Ordentliches im Web brauchen.</p>
+        <p>Was mich antreibt: Ich frag immer zuerst, was du wirklich brauchst. Keine überkomplexen Lösungen, kein Overkill. Manchmal ist die beste Entscheidung, etwas weg­zulassen.</p>
+        <p>Ich arbeite transparent, halte Deadlines ein und sag dir frühzeitig, wenn sich etwas ändert. Klingt selbstverständlich — ist es leider nicht immer.</p>
+        <p>Wenn ich nicht gerade Code schreibe, bin ich draußen oder bastle an irgendwelchen Side-Projects.</p>
+        <div class="skills-wrap">
+          <span class="skill-pill">HTML & CSS</span>
+          <span class="skill-pill">JavaScript</span>
+          <span class="skill-pill">Python</span>
+          <span class="skill-pill">React</span>
+          <span class="skill-pill">REST APIs</span>
+          <span class="skill-pill">Git</span>
+          <span class="skill-pill">Linux / Shell</span>
+          <span class="skill-pill">Responsive Design</span>
+          <span class="skill-pill">Automatisierung</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="full-divider" />
+
+  <!-- FAQ -->
+  <section class="section reveal" id="faq">
+    <div class="section-label">Häufige Fragen</div>
+    <h2 class="section-title">FAQ</h2>
+    <p class="section-sub">Die wichtigsten Fragen — direkt beantwortet.</p>
+    <div class="faq-list">
+      <div class="faq-item">
+        <div class="faq-q">Was kostet eine Website?</div>
+        <div class="faq-a">Das hängt stark vom Umfang ab. Eine einfache Landingpage beginnt bei ca. 50 €, mehrseitige Websites liegen meist zwischen 100 - 350 €. Komplexere Projekte besprechen wir im Gespräch — ich mach dir dann ein klares Angebot.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">Wie lange dauert ein Projekt?</div>
+        <div class="faq-a">Eine Landingpage ist oft in 3–5 Werktagen fertig. Größere Websites brauchen 2–4 Wochen. Ich sag dir beim Angebot ehrlich, was realistisch ist — und halte mich daran.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">Ich hab keine Ahnung von Technik — ist das ein Problem?</div>
+        <div class="faq-a">Überhaupt nicht. Du musst nichts wissen, nichts können, nichts vorbereiten. Ich erklär dir alles verständlich und übernehme den ganzen technischen Teil.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">Meine bestehende Website ist veraltet — kannst du die überarbeiten?</div>
+        <div class="faq-a">Ja, sehr gerne. Ob Redesign, Performance-Optimierung oder neue Funktionen — schick mir einfach die URL und wir schauen gemeinsam, was Sinn macht.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">Machst du auch Wartung und Updates nach dem Launch?</div>
+        <div class="faq-a">Ja. Ich biete auf Wunsch einen einfachen Support-Vertrag an, oder wir klären Updates projektweise — ganz wie es für dich passt.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">Kann ich die Website nachher selbst bearbeiten?</div>
+        <div class="faq-a">Wenn du das willst, bau ich entweder ein CMS ein (z.B. ein einfaches System, das du selbst bedienen kannst) oder erkläre dir, wie du Änderungen selbst vornehmen kannst. Du bist nie abhängig von mir.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- KONTAKT -->
+  <div id="kontakt-section" id="kontakt">
+    <section class="section reveal">
+      <div class="contact-grid">
+        <div class="contact-left">
+          <div class="section-label">Kontakt</div>
+          <h2 class="section-title" style="color: var(--card);">Lass uns reden.</h2>
+          <p>Schreib mir Direkt weil derzeit man noch KEINE Formulare ausfüllen Kann. Kein Formular-Ping-Pong. Schreib mir kurz, worum's geht — ich meld mich meistens innerhalb eines Tages .</p>
+          <p>Schreib mir direkt:</p>
+          <a class="contact-detail" href="mailto:deine@email.de">
+            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 7 10-7"/></svg>
+            xvsawyouvx@gmail.com
+          </a>
+        </div>
+        <div id="kontakt">
+          <div class="contact-form-wrap">
+            <div class="form-group">
+              <label class="form-label">Dein Name</label>
+              <input class="form-input" type="text" placeholder="Max Mustermann" />
+            </div>
+            <div class="form-group">
+              <label class="form-label">E-Mail</label>
+              <input class="form-input" type="email" placeholder="max@beispiel.de" />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Dein Projekt</label>
+              <textarea class="form-textarea" placeholder="Erzähl mir kurz, was du brauchst — was soll entstehen, bis wann, hast du schon etwas?"></textarea>
+            </div>
+            <button class="form-submit" type="submit">Nachricht senden</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <span>© 2026 Michael · Bielefeld</span>
+    <div style="display: flex; gap: 1.5rem;">
+      <a href="mailto:deine@email.de">xvsawyouvx@gmail.com</a>
+      <a href="#">Impressum</a>
+      <a href="#">Datenschutz</a>
+    </div>
+  </footer>
+
+  <script>
+    // Scroll reveal
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); } });
+    }, { threshold: 0.1 });
+    reveals.forEach(el => observer.observe(el));
+
+    // FAQ accordion
+    document.querySelectorAll('.faq-item').forEach(item => {
+      item.querySelector('.faq-q').addEventListener('click', () => {
+        const wasOpen = item.classList.contains('open');
+        document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+        if (!wasOpen) item.classList.add('open');
+      });
+    });
+  </script>
+</body>
+</html>
